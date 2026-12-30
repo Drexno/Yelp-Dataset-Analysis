@@ -1,0 +1,19 @@
+{
+  "_captured_run_id": "r_8a4e3967d9d6419f99b3ca30679ff683",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set YELP.BUSINESS has 10 observations and 11 variables.",
+    "NOTE: The data set YELP.BUSINESS2ONE has 10 observations and 12 variables.",
+    "NOTE: The data set YELP.BUSINESS2TWO has 10 observations and 16 variables.",
+    "NOTE: The data set YELP.BUSINESS3 has 8 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

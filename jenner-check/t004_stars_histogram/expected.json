@@ -1,0 +1,17 @@
+{
+  "_captured_run_id": "r_d5e213747da24bd095baaab6285ec403",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set YELP.BUSINESS4 has 36 observations and 12 variables.",
+    "NOTE: Listing image output written to ./ods_output/sgplot.svg."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

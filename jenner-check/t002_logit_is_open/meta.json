@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_logit_is_open",
+  "source_file": "YELP.sas",
+  "source_blob_sha": "586d9fb7d5cab27bd5d43373ca8a2da724027d49",
+  "source_commit": "cacd1f491ff8fcf1dfb18e614b6251a6f76b44e0",
+  "notes": "ZIPDENSITY and LOGIT SQL joins plus the is_open logistic model on a 36-row restaurant sample; only the data/path setup lives in autoexec.sas"
+}

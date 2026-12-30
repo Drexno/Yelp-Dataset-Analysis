@@ -1,0 +1,19 @@
+{
+  "_captured_run_id": "r_6c49efb2855b4373893c30c958dc7f57",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set YELP.BUSINESS4 has 36 observations and 12 variables.",
+    "NOTE: Table YELP.ZIPDENSITY created, with 6 rows and 2 columns.",
+    "NOTE: Table YELP.LOGIT created, with 36 rows and 13 columns.",
+    "NOTE: PROC LOGISTIC is modeling the probability that is_open=1."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

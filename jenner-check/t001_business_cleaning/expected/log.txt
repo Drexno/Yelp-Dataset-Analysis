@@ -1,0 +1,170 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample of yelp_business.csv written for the run */
+4          filename SRC 'yelp_business.csv';
+5          data _null_;
+6            file SRC;
+7            input;
+8            put _infile_;
+9          datalines;
+21         ;
+22         run;
+NOTE: Writing to fileref SRC (/tmp/work/r_8a4e3967d9d6419f99b3ca30679ff683/yelp_business.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         LIBNAME yelp '.';
+NOTE: Libref YELP was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_8a4e3967d9d6419f99b3ca30679ff683
+25
+26         FILENAME REFFILE 'yelp_business.csv';
+27
+28         PROC IMPORT DATAFILE=REFFILE
+29         	DBMS=CSV
+30         	OUT=YELP.business;
+31         	GETNAMES=YES;
+32         RUN;
+10 rows created in YELP.BUSINESS from REFFILE.
+NOTE: YELP.BUSINESS data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         PROC CONTENTS DATA=YELP.business;
+35         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         DATA YELP.business; SET YELP.business;
+38         	drop address neighborhood;
+39         RUN;
+
+NOTE: There were 10 observations read from the data set YELP.BUSINESS.
+NOTE: The data set YELP.BUSINESS has 10 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         PROC CONTENTS DATA=YELP.business;
+42         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         PROC FREQ DATA = YELP.business ORDER= freq;
+45         	table state;
+46         RUN;
+NOTE: There were 10 observations read from the data set YELP.BUSINESS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         DATA YELP.business2one; SET YELP.business;
+49         		categorycount = countw(categories, ";");
+50         RUN;
+
+NOTE: There were 10 observations read from the data set YELP.BUSINESS.
+NOTE: The data set YELP.BUSINESS2ONE has 10 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         PROC FREQ DATA = YELP.business2one;
+53          table categorycount;
+54         RUN;
+NOTE: There were 10 observations read from the data set YELP.BUSINESS2ONE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         DATA YELP.business2two; SET YELP.business;
+57         	category1 = scan(categories, 1, ';');
+58         	category2 = scan(categories, 2, ';');
+59         	category3 = scan(categories, 3, ';');
+60         	category4 = scan(categories, 4, ';');
+61         	category5 = scan(categories, 5, ';');
+62         RUN;
+
+NOTE: There were 10 observations read from the data set YELP.BUSINESS.
+NOTE: The data set YELP.BUSINESS2TWO has 10 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         data YELP.business3; set YELP.business;
+65         	if index(categories, 'Restaurants');
+66         	categorycount = countw(categories, ";");
+67         RUN;
+
+NOTE: There were 10 observations read from the data set YELP.BUSINESS.
+NOTE: The data set YELP.BUSINESS3 has 8 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         PROC FREQ DATA = YELP.business3 ORDER= freq;
+70         	table state;
+71         RUN;
+NOTE: There were 8 observations read from the data set YELP.BUSINESS3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         PROC FREQ DATA = YELP.business3;
+74         	table categorycount;
+75         RUN;
+NOTE: There were 8 observations read from the data set YELP.BUSINESS3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         DATA YELP.business4; set YELP.business3;
+78         IF state IN ("ON", "AZ", "NV", "QC", "OH", "NC" ,"PA");
+79         RUN;
+
+NOTE: There were 8 observations read from the data set YELP.BUSINESS3.
+NOTE: The data set YELP.BUSINESS4 has 7 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         PROC FREQ DATA = YELP.business4;
+82         TABLES stars * is_open;
+83         RUN;
+NOTE: There were 7 observations read from the data set YELP.BUSINESS4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

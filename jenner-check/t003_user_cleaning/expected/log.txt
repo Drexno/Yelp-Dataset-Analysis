@@ -1,0 +1,106 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* samples of the imported user tables the script reads */
+4          libname yelp '.';
+NOTE: Libref YELP was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9ed596ba9ac04191878b232edee400a2
+5
+6          data yelp.USER_1;
+7            length user_id $ 6 name $ 10 friends $ 40 average_stars $ 4 useful $ 4 cool $ 4 funny $ 4
+8                   review_count $ 4 fans $ 3 elite $ 10 yelping_since $ 10;
+9            input user_id $ name $ friends $ average_stars $ useful $ cool $ funny $ review_count $ fans $ elite $ yelping_since $
+10                 compliment_hot compliment_more compliment_profile compliment_cute compliment_list compliment_note
+11                 compliment_plain compliment_funny compliment_writer compliment_photos compliment_cool;
+12         datalines;
+17         ;
+18         run;
+
+NOTE: The data set YELP.USER_1 has 4 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19
+20         data yelp.final_users;
+21           length user_id $ 6 average_stars $ 4 useful $ 4 cool $ 4 funny $ 4 review_count $ 4 fans $ 3
+22                  elite $ 10 yelping_since $ 10;
+23           input user_id $ average_stars $ useful $ cool $ funny $ review_count $ fans $ elite $ yelping_since $
+24                 TotComp friendcount;
+25         datalines;
+30         ;
+31         run;
+
+NOTE: The data set YELP.FINAL_USERS has 4 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33         DATA Yelp.USER_1_M; SET YELP.USER_1;
+34         	TotComp = compliment_hot + compliment_more + compliment_profile + compliment_cute + compliment_list + compliment_note + compliment_plain + compliment_funny + compliment_writer + compliment_photos + compliment_cool ;
+35         	DROP compliment_hot compliment_more compliment_profile compliment_cute compliment_list compliment_note compliment_plain compliment_funny compliment_writer compliment_photos compliment_cool;
+36
+37         RUN;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 34:27   1 at 34:45   1 at 34:66   1 at 34:84   1 at 34:102   1 at 34:120   1 at 34:139   3 at 34:158
+
+NOTE: There were 4 observations read from the data set YELP.USER_1.
+NOTE: The data set YELP.USER_1_M has 4 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+38
+39         PROC CONTENTS DATA=YELP.USER_1_M; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         data yelp.users; set yelp.final_users;
+42         	format using_since yymmdd10.;
+43         	avg_stars = input(average_stars, 8.);
+44         	useful_n = input(useful, 8.);
+45         	cool_n = input(cool, 8.);
+46         	funny_n = input(funny, 8.);
+47         	review_n = input(review_count, 8.);
+48         	fans_n = input(fans, 8.);
+49         	funny_n = input(funny, 8.);
+50         	if elite = "None"
+51         		then elite_ever = 0;
+52         	else elite_ever = 1;
+53         	using_since = input(yelping_since, YYMMDD10.);
+54
+55         	drop average_stars useful cool funny review_count fans funny elite yelping_since;
+56         run;
+
+NOTE: There were 4 observations read from the data set YELP.FINAL_USERS.
+NOTE: The data set YELP.USERS has 4 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+57
+58         PROC CONTENTS DATA=YELP.users; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         PROC PRINT DATA=YELP.users; RUN;
+
+NOTE: There were 4 observations read from the data set YELP.USERS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
