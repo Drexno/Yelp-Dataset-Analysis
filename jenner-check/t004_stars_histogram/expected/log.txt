@@ -1,0 +1,45 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample of the restaurant table (YELP.BUSINESS4) that the script reads */
+4          libname yelp '.';
+NOTE: Libref YELP was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_d5e213747da24bd095baaab6285ec403
+5          data yelp.business4;
+6            length business_id $ 8 name $ 20 city $ 12 state $ 2 postal_code $ 6 categories $ 60;
+7            input business_id $ state $ postal_code $ stars review_count is_open;
+8            name='Sample '||business_id; city='Sample City'; latitude=33.4; longitude=-112.0;
+9            categories='Restaurants;Food'; categorycount=countw(categories, ';');
+10         datalines;
+47         ;
+48         run;
+
+NOTE: The data set YELP.BUSINESS4 has 36 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+51
+52         proc sgplot data=YELP.BUSINESS4;
+53         	histogram stars / scale=count nbins=10;
+54         	density stars;
+55         	yaxis grid;
+56         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+57
+58         ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).

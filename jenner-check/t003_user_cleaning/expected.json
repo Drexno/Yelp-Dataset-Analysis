@@ -1,0 +1,19 @@
+{
+  "_captured_run_id": "r_9ed596ba9ac04191878b232edee400a2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set YELP.USER_1 has 4 observations and 22 variables.",
+    "NOTE: The data set YELP.FINAL_USERS has 4 observations and 11 variables.",
+    "NOTE: The data set YELP.USER_1_M has 4 observations and 12 variables.",
+    "NOTE: The data set YELP.USERS has 4 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
